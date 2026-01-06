@@ -1,0 +1,56 @@
+﻿@model QuranCompetition.Shared.ViewModels.Users.StudentAddViewModel
+
+@{
+    ViewData["Title"] = "اضافة طالب";
+}
+<div class="card mb-3">
+    <div class="card-header py-3 d-flex  cardHdr">
+        <h6 class="mb-0 fw-bold ">@ViewData["Title"]</h6>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Create" asp-antiforgery="true" method="post">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="FullName"></label>
+                        <input type="text" autocomplete="off" asp-for="FullName" class="form-control">
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Phone"></label>
+                        <input type="number" autocomplete="off" asp-for="Phone" class="form-control">
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="NationalId"></label>
+                        <input type="text" autocomplete="off" asp-for="NationalId" class="form-control">
+                        <span asp-validation-for="NationalId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="PartId"></label>
+                        <select class="form-control select2" asp-for="PartId" asp-items="ViewBag.Parts" id="PartIdDropdown">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="PartId" class="text-danger"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-end mt-2">
+                <button class="btn btn-success ms-2" type="submit">أضافة</button>
+                <a class=" btn btn-primary" asp-action="Index">رجوع</a>
+            </div>
+        </form>
+    </div>
+</div>

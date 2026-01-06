@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "الطلبة";
+}
+<div class="card ">
+    <div class="card-header">
+        <h6 class="mb-0 fw-bold ">@ViewData["Title"]</h6>
+        <div class="text-end">
+            <a asp-action="Create" class="btn bg-primary"><i class="fal fa-plus"></i>اضافة طالب</a>
+        </div>
+    </div>
+
+    <div class="card-body mt-4">
+        <table class="table table-hover " id="UsersTbl">
+            <thead>
+                <tr>
+                    <th>الرقم التسلسلي </th>
+                    <th>الأسم كامل </th>
+                    <th>رقم الهاتف </th>
+                    <th>الرقم القومي </th>
+                    <th>الفئة - الجزء </th>
+                    <th>تاريخ الأضافة </th>
+                    <th>بواسطة الادمن  </th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+@section Scripts {
+
+    <script>
+        $(document).ready(function () {
+            $('#UsersTbl').DataTable({
+                "order": [],
+                "processing": false,
+                "serverSide": true,
+                "responsive": false,
+                "stateSave": false,
+                "language": dtLanguage,
+                "ajax": {
+                    "method": 'GET',
+                    "url": '@Url.Action("GetList")'
+                },
+                "columns": [
+                    { "data": "Id" },
+                    { "data": "FullName" },
+                    { "data": "Phone" },
+                    { "data": "NationalId" },
+                    { "data": "Part" },
+                    { "data": "CreationDateString" },
+                    { "data": "CreatedByAdmin" },
+                    {
+                        "render": function (data, type, row) {
+                            var result = '<div class="icongridCon">';
+
+                            result += '<a href="@Url.Action("Edit")' + "/" + row['Id'] + '" title=".Edit" class="tableIco bg-primary"><i class="fas fa-pencil"></i></a>';
+                            result += '<a href="@Url.Action("Delete")' + "/" + row['Id'] + '"  title="Delete" class="tableIco bg-danger"><i class="fas fa-trash"></i></</a>';
+
+                            result += "</div>";
+                            return result;
+                        }, "targets": 1,
+                        "orderable": false
+                    },
+                ], dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+                    {
+                        extend: 'pdfHtml5',
+                        titleAttr: 'Export to PDF',
+                        title: '@ViewData["Title"]'
+                    },
+
+                    {
+                        extend: 'excelHtml5',
+                        titleAttr: 'Excel to Export',
+                        title: '@ViewData["Title"]',
+
+                    }
+                ]
+            });
+        });
+    </script>
+
+}

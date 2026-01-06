@@ -1,0 +1,126 @@
+﻿@using QuranCompetition.Shared.ViewModels.Categories
+@model PartListViewModel
+
+<h2>@Model.Name</h2>
+
+<div>
+    <p><b>الكمية:</b> @Model.Capacity</p>
+    <p><b>عدد الظلاب الحاليين:</b> @Model.CurrentStudents</p>
+    <p><b>رقم الجزء: </b> @Model.PartsValue</p>
+    <p><b>الوصف:</b> @Model.Description</p>
+</div>
+
+<hr />
+
+<h3 class="text-align-right">الطلاب داخل الجزء</h3>
+@* 
+@if (Model.Students == null || !Model.Students.Any())
+{
+    <p>لا يوجد طلاب.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>الموبايل</th>
+                <th>الرقم القومي</th>
+                <th>أضيف بواسطة الأدمن</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Students)
+            {
+                <tr>
+                    <td>@s.FullName</td>
+                    <td>@s.Phone</td>
+                    <td>@s.NationalId</td>
+                    <td>@(s.CreatedByAdmin ? "نعم" : "لا")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+} *@
+
+
+<div class="card ">
+    <div class="card-header">
+        <h6 class="mb-0 fw-bold ">@ViewData["Title"]</h6>
+    </div>
+
+    <div class="card-body mt-4">
+        <table class="table table-hover " id="UsersTbl">
+            <thead>
+                <tr>
+                    <th>الرقم التسلسلي </th>
+                    <th>الأسم </th>
+                    <th>رقم الموبايل </th>
+                    <th>الرقم القومي </th>
+                    @* <th>أضيف بواسطة الأدمن </th> *@
+                    @* <th>الإجراءات</th> *@
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var partId = @Model.Id; 
+        $(document).ready(function () {
+            $('#UsersTbl').DataTable({
+                "order": [],
+                "processing": false,
+                "serverSide": true,
+                "responsive": false,
+                "stateSave": false,
+                "language": dtLanguage,
+                "ajax": {
+                    "method": 'GET',
+                    "url": '@Url.Action("PartDetailss")',
+                    data: function (d) {
+                        d.id = partId;        
+                    }
+                },
+                "columns": [
+                    { "data": "Id" },
+                    { "data": "FullName" },
+                    { "data": "Phone" },
+                    { "data": "NationalId" },
+                    // { "data": "CreatedByAdmin" },
+              
+                    {
+                        "render": function (data, type, row) {
+                            var result = '<div class="icongridCon">';
+
+                            // result += '<a href="@Url.//Action("Edit")' + "/" + row['Id'] + '" title=".Edit" class="tableIco bg-primary"><i class="fas fa-pencil"></i></a>';
+                            // result += '<a href="@Url.//Action("Delete")' + "/" + row['Id'] + '"  title="Delete" class="tableIco bg-danger"><i class="fas fa-trash"></i></</a>';
+
+                            result += "</div>";
+                            return result;
+                        }, "targets": 1,
+                        "orderable": false
+                    },
+                ], dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+                    {
+                        extend: 'pdfHtml5',
+                        titleAttr: 'Export to PDF',
+                        title: '@ViewData["Title"]'
+                    },
+
+                    {
+                        extend: 'excelHtml5',
+                        titleAttr: 'Excel to Export',
+                        title: '@ViewData["Title"]',
+
+                    }
+                ]
+            });
+        });
+    </script>
+
+}

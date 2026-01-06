@@ -1,0 +1,60 @@
+﻿@model QuranCompetition.Shared.ViewModels.Categories.PartAddViewModel
+
+
+@{
+    ViewData["Title"] = "Add Part";
+}
+<div class="card mb-3">
+    <div class="card-header py-3 d-flex  cardHdr">
+        <h6 class="mb-0 fw-bold ">@ViewData["Title"]</h6>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Create" asp-antiforgery="true" method="post">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Name"></label>
+                        <input type="text" autocomplete="off" asp-for="Name" class="form-control">
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="PartsValue"></label>
+                        <input type="number" autocomplete="off" asp-for="PartsValue" class="form-control">
+                        <span asp-validation-for="PartsValue" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Capacity"></label>
+                        <input type="number" autocomplete="off" asp-for="Capacity" class="form-control">
+                        <span asp-validation-for="Capacity" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="col-md-12 mb-3">
+                    <label>Description</label>
+                    <textarea id="Description" asp-for="Description" class="form-control" rows="1"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <input type="checkbox" autocomplete="off" asp-for="IsActive" class="">
+                        <label asp-for="IsActive"></label>
+                        <span asp-validation-for="IsActive" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end mt-2">
+                <button class="btn btn-success ms-2" type="submit">Add</button>
+                <a class=" btn btn-primary" asp-action="Index">Back</a>
+            </div>
+        </form>
+    </div>
+</div>

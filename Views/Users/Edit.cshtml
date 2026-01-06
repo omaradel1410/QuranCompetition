@@ -1,0 +1,55 @@
+﻿@model QuranCompetition.Shared.ViewModels.Users.UpdateUserViewModel
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+<div class="card mb-3">
+    <div class="card-header py-3 d-flex  cardHdr">
+        <h6 class="mb-0 fw-bold ">@ViewData["Title"]</h6>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Edit" enctype="multipart/form-data" class="MultiFile-intercepted" asp-antiforgery="true" method="post">
+            <input type="hidden" asp-for="Email" />
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="FullName"></label>
+                        <input type="text" autocomplete="off" asp-for="FullName" class="form-control">
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                </div>
+      
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="MobileNo"></label>
+                        <input type="text" autocomplete="off" asp-for="MobileNo" class="form-control">
+                        <span asp-validation-for="MobileNo" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="UserLogo"></label>
+                        <input type="file" autocomplete="off" asp-for="UserLogo" class="form-control">
+                        <span asp-validation-for="UserLogo" class="text-danger"></span>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <input type="checkbox" autocomplete="off" asp-for="IsActive" class="">
+                        <label asp-for="IsActive"></label>
+                        <span asp-validation-for="IsActive" class="text-danger"></span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="text-end mt-2">
+                <button class="btn btn-success ms-2" type="submit">Edit</button>
+                <a class=" btn btn-primary" asp-action="Index">Back</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../QuranCompetition.Business/QuranCompetition.Business.csproj" />
+  <Project Path="../QuranCompetition.Data/QuranCompetition.Data.csproj" />
+  <Project Path="../QuranCompetition.Shared/QuranCompetition.Shared.csproj" />
+  <Project Path="QuranCompetition.csproj" />
+</Solution>

@@ -1,0 +1,115 @@
+﻿@model QuranCompetition.Shared.ViewModels.Users.CreateUserViewModel
+
+@{
+    ViewData["Title"] = "Add User";
+}
+<div class="card mb-3">
+    <div class="card-header py-3 d-flex  cardHdr">
+        <h6 class="mb-0 fw-bold ">@ViewData["Title"]</h6>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Create" enctype="multipart/form-data" class="MultiFile-intercepted" asp-antiforgery="true" method="post">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="FullName"></label>
+                        <input type="text" autocomplete="off" asp-for="FullName" class="form-control">
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Email"></label>
+                        <input type="text" autocomplete="off" asp-for="Email" class="form-control">
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Password"></label>
+                        <input type="password" autocomplete="off" asp-for="Password" class="form-control">
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="ConfirmPassword"></label>
+                        <input type="password" autocomplete="off" asp-for="ConfirmPassword" class="form-control">
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="MobileNo"></label>
+                        <input type="text" autocomplete="off" asp-for="MobileNo" class="form-control">
+                        <span asp-validation-for="MobileNo" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="UserLogo"></label>
+                        <input type="file" autocomplete="off" asp-for="UserLogo" class="form-control">
+                        <span asp-validation-for="UserLogo" class="text-danger"></span>
+                    </div>
+                </div>
+  
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="UserType"></label>
+                        <select asp-for="UserType" class="form-control select2" onchange="onRoleChange()" asp-items="Html.GetEnumSelectList<UserType>()">
+
+                        </select>
+                        <span asp-validation-for="UserType" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <input type="checkbox" autocomplete="off" asp-for="IsActive" class="">
+                        <label asp-for="IsActive"></label>
+                        <span asp-validation-for="IsActive" class="text-danger"></span>
+                    </div>
+                </div>
+  
+            </div>
+            <div class="text-end mt-2">
+                <button class="btn btn-success ms-2" type="submit">Add</button>
+                <a class=" btn btn-primary" asp-action="Index">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+
+        $(document).ready(function () {
+            onRoleChange();
+        });
+
+        // Update cities dropdown when country is selected
+        $('#countryDropdown').change(function () {
+            var countryId = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetCitiesDropDown")',
+                type: 'GET',
+                data: { countryId: countryId },
+                success: function (data) {
+                    var citiesDropdown = $('#citiesDropdown');
+                    citiesDropdown.empty();
+                    citiesDropdown.append('<option value="">Select</option>');
+                    $.each(data, function (index, item) {
+                        citiesDropdown.append('<option value="' + item.id + '">' + item.name + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Error retrieving cities.');
+                }
+            });
+        });
+    </script>
+}

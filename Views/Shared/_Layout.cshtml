@@ -1,0 +1,664 @@
+﻿@using QuranCompetition.Shared
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>مسابقة القرأن الكريم - @ViewData["Title"]</title>
+    <link rel="icon" href="~/LogoComplete.png" type="image/x-icon">
+    <!-- Favicon-->
+    <!-- project css file  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="~/assets/fonts/fontawsomepro5/fontawesome-all.min.css">
+    <!-- icons -->
+    <link rel="stylesheet" href="~/assets/fonts/boxicons/boxicons.css">
+    <link rel="stylesheet" href="~/assets/fonts/dripicons/dripicons.css">
+    <!-- plugin css file  -->
+    @* <link rel="stylesheet" href="~/assets/plugin/datatables/dataTables.bootstrap5.min.css"> *@
+
+    <link href="~/assets/plugin/datatablesv2/datatables.min.css" rel="stylesheet" />
+    @*   <link href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css" rel="stylesheet" /> *@
+    @*     <link href="~/assets/plugin/datatables/responsive.datatables.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/assets/plugin/datatables/buttons.bootstrap5.min.css"> *@
+
+    <link href="https://cdn.datatables.net/3.2.4/css/dataTables.dataTables.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/buttons/3.2.4/css/buttons.dataTables.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/buttons/3.2.4/css/buttons.colVis.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/assets/plugin/jquery-ui/jquery-ui.css">
+    <link rel="stylesheet" href="~/assets/plugin/jquery-ui/base/jquery-ui.css">
+    <!-- calendar -->
+    <link rel="stylesheet" href="~/assets/css/my-task.style.min.css">
+
+    <link href="~/plugins/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="~/plugins/toastr/toastr.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <!-- icons -->
+    <link rel="stylesheet" href="https://cdn.diriyahksa.com/css/themify-icons.css" />
+    <link href="~/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    <style>
+        /*               body {
+                          background-color: #060515
+                      }
+
+                      .main .header {
+                          background-color: #191d26 !important;
+                      } */
+                      .select2.select2-container {
+                          width: 100% !important;
+                      }
+
+                      .sidemenu .card {
+                          max-height: 200px;
+                      }
+
+                      .card-header {
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                      }
+
+                      .select2-container .select2-selection--single, .select2-container .select2-selection--multiple {
+                          min-height: 48px;
+                          border-radius: .25rem !important;
+                          padding-top: 8px;
+                          padding-bottom: 6px;
+                          border-color: #dddddd;
+                      }
+
+                      .select2-container--default .select2-selection--single .select2-selection__arrow {
+                          top: 11px !important;
+                      }
+
+                      .select2-selection {
+                          overflow: hidden;
+                      }
+
+                      .select2-selection__rendered {
+                          white-space: normal !important;
+                          word-break: break-all;
+                      }
+
+                      .table {
+                          width: 100% !important;
+                      }
+
+                      .form-group {
+                          margin-bottom: 5px;
+                      }
+
+                      .header {
+                          padding-left: 15px;
+                      }
+
+                      .container-xxl {
+                          justify-content: space-between !important;
+                      }
+
+                      .fal.fa-plus {
+                          margin-right: .25rem !important;
+                      }
+
+                      .icongridCon {
+                          white-space: nowrap;
+                          display: flex;
+                          align-items: center;
+                      }
+
+                          .icongridCon a {
+                              margin: 0 2px 2px;
+                          }
+
+                              .icongridCon a i {
+                                  width: 30px;
+                                  height: 35px;
+                                  display: flex;
+                                  align-items: center;
+                                  justify-content: center;
+                                  font-size: 14px;
+                              }
+
+                      .fs-20 {
+                          font-size: 20px !important;
+                      }
+
+                      @@media only screen and (max-width: 1279px) {
+                          .sidebar {
+                              left: -702px;
+                          }
+                      }
+
+                      @@media (max-width: 1279px) {
+
+                          .close-mneu {
+                              display: block !important;
+                          }
+                      }
+
+                      .container-xxl {
+                          flex-direction: row-reverse;
+                      }
+
+                     /* @@media only screen and (max-width:1279.98px) {
+                          .srchBlck {
+                              display: none !important;
+                          }
+                      }*/
+
+                      .brand-icon img {
+                          width: 173px;
+                      }
+
+                      .sidebar .menu-list .ms-link::before {
+                          content: "-";
+                          margin-right: 10px;
+                          color: #78BEE3;
+                      }
+
+                      .tableIco {
+                          background: #f3f3f3;
+                          width: 30px;
+                          height: 30px;
+                          display: inline-flex;
+                          margin: 0 3px;
+                          align-items: center;
+                          justify-content: center;
+                          color: #fff !important;
+                          font-weight: normal;
+                          border-radius: 100%;
+                          font-size: 12px;
+                      }
+                      .sidebar.sidebar-mini .sub-menu.show {
+                  display: unset !important;
+                  z-index:99999;
+              }
+              .sidebar.sidebar-mini .menu-list{
+                  margin-bottom:0 !important;
+                  overflow:unset !important;
+                  padding-top:13px;
+              }
+              .sidebar.sidebar-mini .menu-list .m-link{
+                  margin:0px 10px 3px;
+                  padding:9px 9px 1px;
+              }
+
+                      .sidebar.sidebar-mini .menu-list .m-link span {
+                          position: absolute;
+                          left: 77%;
+                          background: #000;
+                          padding: 5px 10px;
+                          top: 10px;
+                          white-space: nowrap;
+                          border-radius: 6px;
+                          visibility: hidden;
+                          opacity: 0;
+                      }
+
+                          .sidebar.sidebar-mini .menu-list .m-link:hover span {
+                          opacity: 1;
+                          visibility: visible;
+                          -webkit-transition: all ease 0.4s;
+                          transition: all ease 0.4s;
+                      }
+                       .sidebar-mini .lastSubMenu ,
+                       .sidebar-mini .usersMenu{
+                          padding: 5px !important;
+                          margin:0 !important;
+                      }
+                    .sidebar-mini .lastSubMenu {
+                          bottom:0;
+                          top:unset !important;
+                      }
+
+                        .sidebar-mini .lastSubMenu .ms-link span,
+                        .sidebar-mini .usersMenu .ms-link span {
+                            font-size:14px !important;
+                            font-weight:600;
+                      }
+
+                      .sidebar.sidebar-mini {
+                          padding-bottom:0 !important;
+                          overflow:unset !important;
+                      }
+                      .sidebar.sidebar-mini .fal.fa-angle-right{
+                          display:none !important;
+                      }
+                      .sidebar.sidebar-mini .spanMenuClosed{
+                          font-size:13px !important;
+                          font-weight:bold;
+                      }
+
+                      @@media (max-width:767px) {
+                          .sidebar.sidebar-mini{
+                              width: 87vw !important;
+                          }
+                      }
+                      @@media (max-width:1024px){
+                          .sidebar.sidebar-mini{
+                              width:281px;
+                          }
+                      }
+                      #mytask-layout{
+                          overflow-x:hidden;
+                      }
+                     /* .sidebar.sidebar-mini .menu-list .sub-menu{
+                          left:192px !important;
+                      }*/
+                      .sidebar-mini-body.menuopen .sidebar.sidebar-mini
+                      {
+                          width:122px !important;
+
+                      }
+                      ..close-mneu{
+                          cursor:pointer;
+                      }
+                          .sidebar-mini-body.menuopen .sidebar.sidebar-mini .close-mneu{
+                              top:16px!important;
+                              right:7px!important;
+
+                          }
+
+                      .sidebar-mini-body.menuopen .sidebar-mini .brand-icon img {
+                          width:78px!important;
+                          }
+
+                       .sidebar-mini-body.menuopen .main{
+                          left:122px!important;
+                      }
+                     .sidebar-mini-body.menuopen .tabMobileBar{
+                         left:122px!important;
+                     }
+                     .tabMobileBar{
+                         z-index:999;
+                     }
+
+                      .sidebar.sidebar-mini .menu-list .sub-menu{
+                          width: 194px !important;
+                      }
+                      .sidebar-mini-body.menuopen .main{
+                          overflow-x:hidden;
+                      }
+                      .sidebar .menu-list .ms-link{
+                          padding: 5px 5px;
+                      }
+                      @@media (min-width:1279px){
+                           .sidebar-mini-body.menuopen .sidebar.sidebar-mini
+                      {
+                          width:189px !important;
+
+                      }
+                      .sidebar-mini-body.menuopen .header .navbar,  .sidebar-mini-body.menuopen .main{
+                          left:0!important;
+                      }
+                      }
+                      .sidebar-mini-body.menuopen .sidebar.open{
+                          left:0;
+                      }
+                      .srchBlck{
+                          display:block !important;
+                      }
+                      @@media (max-width: 767px){
+                          .header .navbar .order-0{
+                              display:block !important;
+                          }
+                      }
+                      @@media (min-width:1025px) and (max-width:1278px){
+                          .menuopen .main {
+                              left:281px;
+                          }
+                      }
+                      .sidebar-mini-body .m-link.active i{
+                              background: #38b1f1 !important;
+                  color: white !important;
+                      }
+
+                      .sidebar-mini-body.menuopen .header .navbar{
+                          left:122px !important;
+                      }
+
+              .swal2-container{
+                  z-index: 106000 !important;
+              }
+    </style>
+
+</head>
+
+<body>
+    <div id="pre-loader">
+        <div class="pre-loader"> <span></span> <span></span> </div>
+    </div>
+    <div id="mytask-layout" class="theme-indigo">
+        <!-- sidebar -->
+        <div class="sidebar px-4 py-3 py-md-3 me-0">
+            <div class="close-mneu"><i class="fal fa-times"></i></div>
+            <div class="d-flex flex-column h-100">
+                <a asp-action="Index" asp-controller="Home" class="mb-0 brand-icon">
+                    <img alt="" src="~/LogoComplete.png" />
+                </a>
+                <!-- Menu: main ul -->
+                <ul class="menu-list flex-grow-1 mt-3">
+                    @if (User.IsInRole(MainConstants.Roles.Admin))
+                    {
+                    <li>
+                        <a is-active-route class="m-link" asp-action="Index" asp-controller="Home">
+                            <i class="bx bx-notification me-2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                
+
+                        <li class="hasDrop collapsed ">
+                            <a class="m-link" data-bs-toggle="collapse" data-bs-target="#project-users" href="#">
+                                <i class="bx bx-loader-alt me-2"></i><span>إدارة المستخدمين</span> <span class="fal fa-angle-right ms-auto text-end"></span>
+                            </a>
+                            <ul class="sub-menu collapse usersMenu" id="project-users">
+                                <li>
+                                    <a is-active-route class="ms-link" asp-action="Index" asp-controller="Users"><span>المستخدمين</span> </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="hasDrop collapsed ">
+                            <a class="m-link" data-bs-toggle="collapse" data-bs-target="#project-Parts" href="#">
+                                <i class="bx bx-loader-alt me-2"></i><span>الفئات / الأجزاء</span> <span class="fal fa-angle-right ms-auto text-end"></span>
+                            </a>
+                            <ul class="sub-menu collapse usersMenu" id="project-Parts">
+                                <li>
+                                    <a is-active-route class="ms-link" asp-action="Index" asp-controller="Parts"><span>الفئات</span> </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="hasDrop collapsed ">
+                            <a class="m-link" data-bs-toggle="collapse" data-bs-target="#project-Student" href="#">
+                                <i class="bx bx-loader-alt me-2"></i><span>الطلاب</span> <span class="fal fa-angle-right ms-auto text-end"></span>
+                            </a>
+                            <ul class="sub-menu collapse usersMenu" id="project-Student">
+                                <li>
+                                    <a is-active-route class="ms-link" asp-action="Index" asp-controller="Students"><span>الطلاب</span> </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                    }
+        @*             else if (User.IsInRole(MainConstants.Roles.Seller))
+                    {
+           
+
+                    } *@
+
+                </ul>
+
+            </div>
+        </div>
+        <!-- main body area -->
+        <div class="main">
+            <!-- Body: Header -->
+            <div class="header">
+                <nav class="navbar py-3">
+                    <div class="container-xxl p-0">
+                        <div class="d-flex align-items-center flex-row-reverse">
+                            <button class="navbar-toggler  border-0 menu-toggle order-1 ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainHeader"> <span class="fa fa-bars"></span> </button>
+                            <div class="h-right d-flex align-items-center mr-5 mr-lg-0 order-2">
+                                <div class="user-profile ml-2 ml-sm-3 d-flex align-items-center zindex-popover">
+                                    <div class="u-info me-2">
+                                        <p class="mb-0 text-end line-height-sm "><span class="font-weight-bold">@User.Identity?.Name</span></p>
+                                    </div>
+                                    <a class="nav-link SLideLnk  pulse p-0" href="#"> <img class="avatar lg rounded-circle img-thumbnail" src="~/assets/images/profile_av.png" alt="profile"> </a>
+                                </div>
+                                @*<div class="dropdown  ">
+                                <a class="lang dropdown-toggle" href="#">En</a>
+                                <div class="dropdown-menu rounded-lg shadow border-0 dropdown-animation dropdown-menu-sm-end p-0 m-0">
+                                <a href="#">عربي</a>
+                                </div>
+                                </div>*@
+                            </div>
+                        </div>
+                        <div class="order-0 col-lg-9 col-md-9 col-sm-5 col-5 mb-md-0 d-flex srchBlck ">
+                            <button type="button" class="btn btn-link sidebar-mini-btn ">
+                                <img src="~/assets/images/collapseico.png" alt="" />
+                            </button>
+
+                        </div>
+
+                    </div>
+                </nav>
+            </div>
+            <!-- Body: Body -->
+            <div class="body d-flex p-4">
+                <div class="container-xxl">
+
+                    @RenderBody()
+                </div>
+                <!-- Row End -->
+            </div>
+        </div>
+        <!-- Modal Members-->
+
+    </div>
+    @if (User.IsInRole(MainConstants.Roles.Admin))
+    {
+        <div class="sidemenu">
+        <div class="card border-0 ">
+            <div class="d-flex py-1">
+                <img class="avatar rounded-circle" src="~/assets/images/profile_av.png" alt="profile">
+                <div class="flex-fill ms-3">
+                    <p class="mb-0"><span class="font-weight-bold">@User.Identity?.Name</span></p>
+                </div>
+            </div>
+            <div>
+                <hr class="dropdown-divider border-dark">
+            </div>
+ 
+            <div class="card-body scroll-track  p-0">
+                <div class="admiinLnks">
+                    <a href="#">
+                        <form id="logout-form" class="settings" asp-action="LogOut" asp-controller="Account"
+                              asp-route-returnUrl="@Url.Content("/")">
+                            <button type="submit" style="background: none !important; border: none; padding: 0 !important;  cursor: pointer;">
+                                <i class="fad fa-lock"></i>
+                                Log out
+                            </button>
+                        </form>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="overlayMenu"></div>
+    </div>
+    }
+
+
+    <div class="tabMobileBar">
+        @if (User.IsInRole(MainConstants.Roles.Admin))
+        {
+            <a asp-action="Index" asp-controller="Users" title="Users"><i class="fal fa-user"></i></a>
+        }
+        <a asp-action="Index" asp-controller="Home" title="Dashboard"><i class="fal fa-home"></i></a>
+        <a asp-action="Index" asp-controller="Visits" title="RequestList"><i class="bx bx-bolt-circle"></i></a>
+        @if (User.IsInRole(MainConstants.Roles.Admin))
+        {
+            <a asp-action="Index" asp-controller="Department" class="notilink" title=".Department"><i class="fal fa-cog"></i></a>
+        }
+    </div>
+    <!-- Jquery Core Js -->
+    <script src="~/assets/bundles/libscripts.bundle.js"></script>
+    <script src="~/plugins/jquery/jquery.min.js"></script>
+    <script src="~/plugins/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/assets/bundles/apexcharts.bundle.js"></script>
+    @* <script src="~/assets/js/hr.js"></script> *@
+    <!-- Plugin Js-->
+    <!-- Jquery Page Js -->
+    <!-- Plugin Js-->
+    <script src="~/assets/plugin/datatablesv2/datatables.min.js"></script>
+    @*     <script src="~/assets/plugin/datatables/jquery.datatables.min.js"></script>
+    <script src="~/assets/plugin/datatables/dataTables.buttons.min.js"></script> *@
+
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/buttons.dataTables.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/buttons.colVis.min.js"></script>
+
+    @*     <script src="~/assets/plugin/datatables/jszip.min.js"></script>
+    <script src="~/assets/plugin/datatables/pdfmake.min.js"></script>
+    <script src="~/assets/plugin/datatables/vfs_fonts.js"></script> *@
+    @*     <script src="~/assets/plugin/datatables/buttons.html5.min.js"></script>
+    <script src="~/assets/plugin/datatables/buttons.print.min.js"></script> *@
+
+    <script src="~/assets/plugin/jquery-ui/jquery-ui.min.js"></script>
+    <script src="~/plugins/select2/js/select2.min.js"></script>
+    <script src="~/plugins/select2/js/select2.js"></script>
+    <script src="~/plugins/toastr/toastr.min.js"></script>
+    <script src="~/assets/plugin/moment/moment.min.js"></script>
+    <script src="~/plugins/sweetalert2/sweetalert2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.select2').select2();
+
+        });
+    </script>
+    <script>
+        var dtLanguage = {
+            sProcessing: "Processing...",
+            sLengthMenu: "Show _MENU_ entries",
+            sZeroRecords: "No matching records found",
+            sInfo: "Showing _START_ to _END_ of _TOTAL_ entries",
+            sInfoEmpty: "Showing 0 to 0 of 0 entries",
+            sInfoFiltered: "(filtered from _MAX_ total entries)",
+            sInfoPostFix: "",
+            sSearch: "Search:",
+            sUrl: "",
+            oPaginate: {
+                sFirst: "First",
+                sPrevious: "Previous",
+                sNext: "Next",
+                sLast: "Last"
+            }
+        };
+
+        $(document).ready(function () {
+            //fulll_calendar.init();
+            $(".SLideLnk ").click(function () {
+                $("body").addClass("menuopened");
+            });
+            $(".overlayMenu ").click(function () {
+                $("body").removeClass("menuopened");
+            });
+
+            var errorMsg = @((TempData[MainConstants.ResponseMessages.ErrorMessage] != null).ToString().ToLower());
+            if (errorMsg)
+                Swal.fire("@TempData[MainConstants.ResponseMessages.ErrorMessage]", "", "error");
+
+            var successMsg = @((TempData[MainConstants.ResponseMessages.SuccessMessage] != null).ToString().ToLower());
+            if (successMsg)
+                Swal.fire("@TempData[MainConstants.ResponseMessages.SuccessMessage]", "", "success");
+        });
+        // Preloader
+        var win = $(window);
+        win.on('load', function () {
+            $('#pre-loader').delay(350).fadeOut('slow');
+            $('body').delay(350).css({
+                'overflow': 'visible'
+            });
+        })
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#logout-form").submit(function () {
+                $(":submit", this).attr("disabled", "disabled");
+            });
+
+            var content = '@ViewBag.IsArabic';
+            if (content == 'False') {
+                $(".newMain").addClass("main");
+                $(".newMain").removeClass("mainrtl");
+                $(".newSideMenu").removeClass("sidemenurtl");
+                $(".newSideMenu").addClass("sidemenu");
+            }
+            else {
+                $(".newMain").addClass("mainrtl");
+                $(".newMain").removeClass("main");
+                $(".newSideMenu").addClass("sidemenurtl");
+                $(".newSideMenu").removeClass("sidemenu");
+            }
+            $(".SLideLnk").click(function () {
+                if (content == 'False') {
+                    $("body").addClass("menuopened");
+                    $(".newSideMenu").removeClass('sidemenurtl');
+                    $(".newSideMenu").addClass('sidemenu');
+                }
+                else {
+                    $("body").addClass("menuopenedrtl");
+                    $(".newSideMenu").addClass('sidemenurtl');
+                    $(".newSideMenu").removeClass('sidemenu');
+                }
+            });
+            $(".overlayMenu ").click(function () {
+                if (content == 'False') {
+                    $("body").removeClass("menuopened");
+                }
+                else {
+                    $("body").removeClass("menuopenedrtl");
+                }
+            });
+            $('.menu-toggle').on('click', function () {
+                if (content == 'False') {
+                    $(".sidebar").toggleClass('open');
+                    $("body").toggleClass('menuopen');
+                    $("body").removeClass('menuopenrtl');
+                } else {
+                    $(".sidebar").toggleClass('open');
+                    $("body").toggleClass('menuopenrtl');
+                    $("body").removeClass('menuopen');
+                }
+            });
+            $('.close-mneu').on('click', function () {
+                $('.sidebar').removeClass('open');
+                $('body').removeClass('menuopen');
+                $('body').removeClass('menuopenrtl');
+            });
+            $('.dataTable').addClass('nowrap').dataTable({
+                responsive: false,
+                columnDefs: [{
+                    targets: [-1, -3],
+                    className: 'dt-body-right'
+                }]
+            });
+            $('.sidebar-mini-btn').on('click', function () {
+                $('.sidebar').toggleClass('sidebar-mini');
+                //$('.sidebar-mini').removeClass('open');
+                $('body').toggleClass('sidebar-mini-body');
+            });
+        });
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            var activeSubmenuLink = $('a.ms-link.active');
+            if (activeSubmenuLink.length) {
+                var parentMenu = activeSubmenuLink.closest('.hasDrop');
+                parentMenu.find('> a.m-link').removeClass('collapsed').addClass('active');
+                activeSubmenuLink.closest('.sub-menu').addClass('show');
+            }
+            $('.m-link[data-bs-toggle="collapse"]').on('click', function (e) {
+                $('.m-link[data-bs-toggle="collapse"]').not(this).each(function () {
+                    $($(this).data('bs-target')).collapse('hide');
+                    $(this).removeClass('active');
+                });
+                if ($(this).next('.sub-menu').hasClass('show')) {
+                    $(this).removeClass('active');
+                } else {
+                    $(this).addClass('active');
+                }
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>
